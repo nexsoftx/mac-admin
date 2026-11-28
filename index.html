@@ -829,4 +829,2135 @@
                   class="pill-tab-active px-3 py-1 text-xs font-bold transition">
                   All Accounts
                 </button>
-                <button type="button" onclick="se
+                <button type="button" onclick="setAllAccountsFilter('subscribed')" id="acc-tab-subscribed"
+                  class="pill-tab-inactive px-3 py-1 text-xs font-semibold transition">
+                  Subscribed (Has Plan)
+                </button>
+                <button type="button" onclick="setAllAccountsFilter('unsubscribed')" id="acc-tab-unsubscribed"
+                  class="pill-tab-inactive px-3 py-1 text-xs font-semibold transition">
+                  Unsubscribed (Account Only)
+                </button>
+              </div>
+
+              <div class="flex items-center gap-2 w-full sm:w-auto">
+                <input id="all-accounts-search" type="text" oninput="renderAllRegisteredAccountsTable()"
+                  placeholder="Search user name, email, or status..."
+                  class="input-light px-3 py-1.5 text-xs w-full sm:w-64" />
+                <button type="button" onclick="fetchAllData()" class="px-3 py-1.5 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold shrink-0">
+                  Refresh
+                </button>
+              </div>
+            </div>
+
+            <!-- All Registered Accounts Table -->
+            <div class="surface-card overflow-hidden">
+              <div class="w-full overflow-x-auto">
+                <table class="w-full text-left border-collapse table-auto">
+                  <thead>
+                    <tr class="bg-slate-50/95 border-b border-slate-200/80 text-[10px] uppercase tracking-wider text-slate-500 font-bold">
+                      <th class="py-2.5 px-3">User Name &amp; Joined</th>
+                      <th class="py-2.5 px-2.5">Registered Email</th>
+                      <th class="py-2.5 px-2.5">Subscription Status</th>
+                      <th class="py-2.5 px-2.5">Plan &amp; Expiry</th>
+                      <th class="py-2.5 px-2.5">Activation Key &amp; PCs</th>
+                      <th class="py-2.5 px-3 text-right">Admin Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="all-accounts-tbody" class="divide-y divide-slate-100 text-xs">
+                    <tr>
+                      <td colspan="6" class="py-10 text-center text-slate-400 text-xs">Loading all registered accounts...</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========================================================= -->
+          <!-- PAGE 4: USER PORTAL ORDERS & CUSTOMIZABLE PACKAGE PRICING -->
+          <!-- ========================================================= -->
+          <div id="section-store-orders" class="hidden space-y-5">
+            <div class="surface-card p-5 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+                <div>
+                  <h2 class="text-sm font-extrabold text-slate-900">Customer Purchase Orders (From User Portal Website)</h2>
+                  <p class="text-[11px] text-slate-500">When a customer customizes a package and submits payment on the User Panel, their order appears here. Click <strong>Approve &amp; Issue Key</strong> to activate their subscription!</p>
+                </div>
+                <button type="button" onclick="fetchAllData()" class="px-3 py-1.5 rounded bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition">
+                  Refresh Orders
+                </button>
+              </div>
+
+              <div class="w-full overflow-x-auto">
+                <table class="w-full text-left border-collapse table-auto">
+                  <thead>
+                    <tr class="bg-slate-50 border-b border-slate-200 text-[10px] uppercase tracking-wider text-slate-500 font-bold">
+                      <th class="py-2.5 px-3">Customer &amp; Email</th>
+                      <th class="py-2.5 px-2.5">Selected Package &amp; PCs</th>
+                      <th class="py-2.5 px-2.5">Total Price</th>
+                      <th class="py-2.5 px-2.5">Payment Method &amp; Sender</th>
+                      <th class="py-2.5 px-2.5">Transaction ID (TrxID)</th>
+                      <th class="py-2.5 px-2.5">Issued Key</th>
+                      <th class="py-2.5 px-2.5">Status</th>
+                      <th class="py-2.5 px-3 text-right">Admin Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="orders-tbody" class="divide-y divide-slate-100 text-xs">
+                    <tr><td colspan="8" class="py-8 text-center text-slate-400 text-xs">No customer orders yet.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- User Portal Package Base Prices & Per-Device Extra Pricing Configuration -->
+            <div class="surface-card p-5 space-y-4">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                <div>
+                  <h3 class="text-sm font-extrabold text-slate-900">User Portal Package Prices &amp; Per-Device Customizer Rates</h3>
+                  <p class="text-[11px] text-slate-500">For the last 3 packages (6-Month, 1-Year, Lifetime), users can increase/decrease PCs (1–10 PCs) and the price adjusts automatically per device</p>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[10px] font-bold">Live Storefront Pricing</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+                <div class="md:col-span-2">
+                  <label for="cfg-payment-numbers" class="block text-xs font-bold text-slate-700 mb-1">Payment Numbers (bKash / Nagad / Rocket / Binance)</label>
+                  <input id="cfg-payment-numbers" type="text" placeholder="bKash / Nagad (Personal): 017XXXXXXXX" class="input-light w-full px-3 py-2 text-xs font-medium" />
+                </div>
+                <div>
+                  <label for="cfg-price-monthly" class="block text-xs font-bold text-slate-700 mb-1">1. Monthly Starter (Fixed 1 PC)</label>
+                  <input id="cfg-price-monthly" type="text" placeholder="299" class="input-light w-full px-3 py-2 text-xs font-semibold mono" />
+                </div>
+                <div>
+                  <label for="cfg-currency-symbol" class="block text-xs font-bold text-slate-700 mb-1">Currency Symbol</label>
+                  <input id="cfg-currency-symbol" type="text" value="৳" placeholder="৳ or $" class="input-light w-full px-3 py-2 text-xs font-bold mono" />
+                </div>
+
+                <!-- Package 2: 6-Month Pro (Base + Per Extra PC) -->
+                <div>
+                  <label for="cfg-price-6month" class="block text-xs font-bold text-indigo-700 mb-1">2. 6-Month Base Price (1 PC)</label>
+                  <input id="cfg-price-6month" type="number" value="999" class="input-light w-full px-3 py-2 text-xs font-bold mono" />
+                </div>
+                <div>
+                  <label for="cfg-extra-6month" class="block text-xs font-bold text-indigo-700 mb-1">6-Month Extra Price Per PC (+)</label>
+                  <input id="cfg-extra-6month" type="number" value="300" class="input-light w-full px-3 py-2 text-xs font-bold mono" />
+                </div>
+
+                <!-- Package 3: 1-Year Pro (Base + Per Extra PC) -->
+                <div>
+                  <label for="cfg-price-yearly" class="block text-xs font-bold text-blue-700 mb-1">3. 1-Year Pro Base Price (1 PC)</label>
+                  <input id="cfg-price-yearly" type="number" value="1499" class="input-light w-full px-3 py-2 text-xs font-bold mono" />
+                </div>
+                <div>
+                  <label for="cfg-extra-yearly" class="block text-xs font-bold text-blue-700 mb-1">1-Year Extra Price Per PC (+)</label>
+                  <input id="cfg-extra-yearly" type="number" value="450" class="input-light w-full px-3 py-2 text-xs font-bold mono" />
+                </div>
+
+                <!-- Package 4: Lifetime Enterprise (Base + Per Extra PC) -->
+                <div>
+                  <label for="cfg-price-lifetime" class="block text-xs font-bold text-emerald-700 mb-1">4. Lifetime Base Price (1 PC)</label>
+                  <input id="cfg-price-lifetime" type="number" value="2999" class="input-light w-full px-3 py-2 text-xs font-bold mono" />
+                </div>
+                <div>
+                  <label for="cfg-extra-lifetime" class="block text-xs font-bold text-emerald-700 mb-1">Lifetime Extra Price Per PC (+)</label>
+                  <input id="cfg-extra-lifetime" type="number" value="750" class="input-light w-full px-3 py-2 text-xs font-bold mono" />
+                </div>
+
+                <div class="md:col-span-2 flex items-end">
+                  <button type="button" onclick="saveAppLinksConfig()" class="btn-primary w-full py-2.5 text-xs font-bold">
+                    Save Store Package Prices &amp; Per-Device Rates
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========================================================= -->
+          <!-- PAGE 5: LIVE CHAT & TELEGRAM BOT INTEGRATION              -->
+          <!-- ========================================================= -->
+          <div id="section-live-chat" class="hidden space-y-5">
+            <!-- Telegram Bot Auto-Forwarding Config Card -->
+            <div class="surface-card p-5 space-y-3 border-t-4 border-t-sky-500">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+                <div>
+                  <h2 class="text-sm font-extrabold text-slate-900">Telegram Bot Auto-Forwarding &amp; Live Customer Chat</h2>
+                  <p class="text-[11px] text-slate-500">When a user sends a message from the User Panel, it arrives in the Live Chat box below AND forwards to your Telegram Bot at the exact same time!</p>
+                </div>
+                <span class="px-2 py-0.5 rounded bg-sky-50 text-sky-700 border border-sky-200 text-[10px] font-bold">Dual Sync: Web + Telegram</span>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+                <div class="md:col-span-5">
+                  <label for="cfg-tg-token" class="block text-xs font-bold text-slate-700 mb-1">Telegram Bot Token (From @BotFather)</label>
+                  <input id="cfg-tg-token" type="text" placeholder="1234567890:AAH..." class="input-light w-full px-3 py-2 text-xs mono" />
+                </div>
+                <div class="md:col-span-4">
+                  <label for="cfg-tg-chatid" class="block text-xs font-bold text-slate-700 mb-1">Your Telegram Admin Chat ID</label>
+                  <input id="cfg-tg-chatid" type="text" placeholder="e.g. 987654321" class="input-light w-full px-3 py-2 text-xs mono" />
+                </div>
+                <div class="md:col-span-3 flex gap-2">
+                  <button type="button" onclick="saveAppLinksConfig()" class="btn-primary flex-1 py-2 text-xs font-bold">
+                    Save Bot
+                  </button>
+                  <button type="button" onclick="testTelegramBotConnection()" class="px-3 py-2 rounded bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-bold">
+                    Test Bot
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2-Pane Live Chat Workspace -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <!-- Left Pane: Customer Conversation Threads -->
+              <div class="lg:col-span-4 surface-card p-4 flex flex-col h-[500px]">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-2.5 mb-2">
+                  <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-700">Customer Conversations</h3>
+                  <button type="button" onclick="fetchAllData()" class="text-[11px] font-bold text-indigo-600 hover:underline">Refresh</button>
+                </div>
+                <div id="admin-chat-threads-list" class="flex-1 overflow-y-auto space-y-1.5 pr-1">
+                  <p class="text-xs text-slate-400 text-center py-10">No customer messages yet.</p>
+                </div>
+              </div>
+
+              <!-- Right Pane: Active Conversation Messages & Reply Box -->
+              <div class="lg:col-span-8 surface-card p-4 flex flex-col h-[500px]">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-2.5 mb-3">
+                  <div>
+                    <h3 id="active-chat-user-title" class="text-sm font-extrabold text-slate-900">Select a Customer Conversation</h3>
+                    <p id="active-chat-user-sub" class="text-[11px] text-slate-500">Click any user on the left to view messages and reply in real time</p>
+                  </div>
+                  <button type="button" onclick="deleteActiveChatThread()" id="btn-delete-chat" class="hidden px-2.5 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 text-[11px] font-bold">
+                    Delete Chat
+                  </button>
+                </div>
+
+                <div id="admin-chat-messages-box" class="flex-1 overflow-y-auto bg-slate-50/80 border border-slate-200/70 rounded-md p-3.5 space-y-2.5">
+                  <p class="text-xs text-slate-400 text-center py-16">Select a conversation on the left to start chatting.</p>
+                </div>
+
+                <div class="pt-3 flex items-center gap-2">
+                  <input id="admin-chat-reply-input" type="text" placeholder="Type your reply to the customer..."
+                    onkeydown="if(event.key==='Enter') sendAdminChatReply()"
+                    class="input-light flex-1 px-3.5 py-2.5 text-xs font-medium" />
+                  <button type="button" onclick="sendAdminChatReply()" class="btn-primary px-5 py-2.5 text-xs font-bold shrink-0">
+                    Send Reply
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ========================================================= -->
+          <!-- PAGE 6: LINKS, UPDATE ALERT & SECURITY SETTINGS           -->
+          <!-- ========================================================= -->
+          <div id="section-profile-settings" class="hidden space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+              <!-- Card 1: Software Redirect Links (Pricing Link & Support Link) -->
+              <div id="settings-card-redirect" class="surface-card p-5 space-y-4 border-t-4 border-t-indigo-600">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                  <div>
+                    <h3 class="text-sm font-extrabold text-slate-900">1. Subscription Pricing &amp; Support Redirect Links</h3>
+                    <p class="text-[11px] text-slate-500">Live URLs opened when users click "Purchase Plan" or "Online Help" inside the software</p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[10px] font-bold">Redirect Config</span>
+                </div>
+
+                <div class="space-y-3.5">
+                  <div>
+                    <label for="cfg-purchase-url" class="block text-xs font-bold text-indigo-700 mb-1">
+                      Subscription Pricing / Purchase Plan Link (Opens on "Purchase Plan" &amp; "Renew Plan")
+                    </label>
+                    <div class="flex gap-1.5">
+                      <input id="cfg-purchase-url" type="url" placeholder="https://your-user-portal-domain.com/#/pricing"
+                        class="input-light w-full px-3 py-2 text-xs mono font-semibold" />
+                      <button type="button" onclick="testConfiguredUrl('cfg-purchase-url')" class="px-3 py-2 rounded bg-slate-100 hover:bg-indigo-50 text-slate-700 text-xs font-bold shrink-0 border border-slate-200">
+                        Test
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="cfg-help-url" class="block text-xs font-bold text-slate-700 mb-1">
+                      Help &amp; Support Page Link (Opens on "Open Online Help &amp; Support")
+                    </label>
+                    <div class="flex gap-1.5">
+                      <input id="cfg-help-url" type="url" placeholder="https://your-user-portal-domain.com/#/chat"
+                        class="input-light w-full px-3 py-2 text-xs mono" />
+                      <button type="button" onclick="testConfiguredUrl('cfg-help-url')" class="px-3 py-2 rounded bg-slate-100 hover:bg-indigo-50 text-slate-700 text-xs font-bold shrink-0 border border-slate-200">
+                        Test
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="pt-1">
+                    <button type="button" onclick="saveAppLinksConfig()" class="btn-primary px-4 py-2.5 text-xs font-bold">
+                      Save Redirect Links
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 2: Software Update Alert & Broadcast System (WITH Setup .exe Download Link inside!) -->
+              <div id="settings-card-update" class="surface-card p-5 space-y-4 border-t-4 border-t-blue-600">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                  <div>
+                    <h3 class="text-sm font-extrabold text-slate-900">2. Software Update Alert &amp; Broadcast System</h3>
+                    <p class="text-[11px] text-slate-500">Manage the Setup Installer (.exe) download link and broadcast live update alerts to all users</p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 text-[10px] font-bold">Update &amp; Setup .EXE</span>
+                </div>
+
+                <div class="space-y-3">
+                  <div>
+                    <label for="cfg-download-url" class="block text-xs font-bold text-blue-700 mb-1">
+                      Software Setup Installer Download Link (Mac_Changer_Pro_Setup.exe URL)
+                    </label>
+                    <div class="flex gap-1.5">
+                      <input id="cfg-download-url" type="url" placeholder="https://drive.google.com/... or direct Mac_Changer_Pro_Setup_Installer.exe link"
+                        class="input-light w-full px-3 py-2 text-xs mono font-semibold" />
+                      <button type="button" onclick="testConfiguredUrl('cfg-download-url')" class="px-3 py-2 rounded bg-slate-100 hover:bg-blue-50 text-slate-700 text-xs font-bold shrink-0 border border-slate-200">
+                        Test
+                      </button>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label for="cfg-latest-version" class="block text-xs font-bold text-slate-700 mb-1">Latest Software Version</label>
+                      <input id="cfg-latest-version" type="text" value="2.5.0" placeholder="e.g. 2.6.0" class="input-light w-full px-3 py-2 text-xs mono font-bold text-indigo-700" />
+                    </div>
+                    <div>
+                      <label for="cfg-update-mode" class="block text-xs font-bold text-slate-700 mb-1">Update Alert Mode</label>
+                      <select id="cfg-update-mode" class="input-light w-full px-3 py-2 text-xs font-bold">
+                        <option value="off">Off (No Update Popup)</option>
+                        <option value="optional">Optional Alert (Popup + Remind Later)</option>
+                        <option value="force">Mandatory Force Update (Must Update)</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label for="cfg-update-title" class="block text-xs font-bold text-slate-700 mb-1">Update Popup Headline</label>
+                      <input id="cfg-update-title" type="text" value="New Software Update Available!" class="input-light w-full px-3 py-2 text-xs font-semibold" />
+                    </div>
+                    <div>
+                      <label for="cfg-update-msg" class="block text-xs font-bold text-slate-700 mb-1">What's New / Update Message</label>
+                      <input id="cfg-update-msg" type="text" value="Download the latest Mac Changer Pro Setup Installer." class="input-light w-full px-3 py-2 text-xs" />
+                    </div>
+                  </div>
+
+                  <div class="pt-1">
+                    <button type="button" onclick="saveAppLinksConfig()" class="btn-primary px-4 py-2.5 text-xs font-bold w-full sm:w-auto">
+                      Save Download Link &amp; Broadcast Update Alert
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 3: Admin Security & Password Hash -->
+              <div id="settings-card-security" class="surface-card p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                  <div>
+                    <h3 class="text-sm font-extrabold text-slate-900">3. Admin Security &amp; Password Hash</h3>
+                    <p class="text-[11px] text-slate-500">Stored as SHA-256 hash inside <code class="mono text-indigo-600">/admins</code></p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 text-[10px] font-bold">SHA-256</span>
+                </div>
+
+                <div class="space-y-3">
+                  <div>
+                    <label for="sec-admin-user" class="block text-xs font-bold text-slate-700 mb-1">Admin Username</label>
+                    <input id="sec-admin-user" type="text" value="admin" class="input-light w-full px-3 py-2 text-xs font-medium" />
+                  </div>
+                  <div>
+                    <label for="sec-admin-pass" class="block text-xs font-bold text-slate-700 mb-1">New Admin Password</label>
+                    <input id="sec-admin-pass" type="password" placeholder="Enter strong new password" class="input-light w-full px-3 py-2 text-xs" />
+                  </div>
+                  <div class="pt-1">
+                    <button type="button" onclick="updateAdminPassword()" class="btn-primary px-4 py-2 text-xs font-bold">
+                      Update Admin Password Hash
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Card 4: Backup JSON & Cloud Sync Controls -->
+              <div class="surface-card p-5 space-y-4">
+                <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+                  <div>
+                    <h3 class="text-sm font-extrabold text-slate-900">4. Cloud Database Backup &amp; Protected Endpoint</h3>
+                    <p class="text-[11px] text-slate-500">Export full JSON snapshots or manage your encrypted cloud connection</p>
+                  </div>
+                  <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 text-[10px] font-bold">Backup &amp; Sync</span>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="exportLicensesJSON()"
+                      class="btn-primary px-3.5 py-2 text-xs font-bold flex items-center gap-1.5">
+                      <span>Download Backup JSON</span>
+                    </button>
+                    <button type="button" onclick="fetchAllData()"
+                      class="px-3.5 py-2 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+                      Force Cloud Sync
+                    </button>
+                  </div>
+                  <button type="button" onclick="toggleProtectedEndpointBox()" class="text-xs font-semibold text-slate-500 hover:text-indigo-600 underline">
+                    Endpoint Config
+                  </button>
+                </div>
+
+                <div id="protected-endpoint-box" class="hidden pt-3 border-t border-slate-100 flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                  <input id="settings-db-url" type="password" class="input-light flex-1 px-3 py-1.5 text-xs mono" placeholder="https://your-project-default-rtdb.firebaseio.com" />
+                  <button type="button" onclick="toggleSettingsDbUrlMask()" id="mask-toggle-btn" class="px-3 py-1.5 rounded bg-slate-100 text-slate-700 text-xs font-semibold">Show</button>
+                  <button type="button" onclick="saveProtectedEndpoint()" class="px-3.5 py-1.5 rounded bg-indigo-600 text-white text-xs font-bold">Update</button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        <!-- =========================================================== -->
+        <!-- BOTTOM SPACER + SYSTEM INFORMATION TEXT + FOOTER            -->
+        <!-- =========================================================== -->
+        <div class="pt-10 mt-8 space-y-4">
+          <div class="surface-card p-4 bg-slate-50/70">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs text-slate-600">
+              <div>
+                <h4 class="font-bold text-slate-800 mb-1 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-indigo-600"></span>
+                  <span>Multi-PC Hardware Guard</span>
+                </h4>
+                <p class="text-[11px] text-slate-500 leading-relaxed">
+                  Each activation key enforces strict motherboard HWID verification. Admins can assign 1 to 10 PCs or Unlimited access and reset bound machines anytime.
+                </p>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-800 mb-1 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  <span>Real-Time Desktop Sync</span>
+                </h4>
+                <p class="text-[11px] text-slate-500 leading-relaxed">
+                  Blocking a user or updating expiration dates immediately revokes or extends access on the Mac Changer Pro desktop client during its live cloud check.
+                </p>
+              </div>
+              <div>
+                <h4 class="font-bold text-slate-800 mb-1 flex items-center gap-1.5">
+                  <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+                  <span>Zero-Trust Cloud Security</span>
+                </h4>
+                <p class="text-[11px] text-slate-500 leading-relaxed">
+                  All administrator and user passwords are hashed via SHA-256 before cloud transmission, and database endpoints remain hidden from public login screens.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean Footer -->
+          <footer class="pt-3 pb-2 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-slate-500">
+            <div class="flex items-center gap-2">
+              <span class="font-bold text-slate-700">Mac Changer Pro — Cloud Admin Center</span>
+              <span>•</span>
+              <span>© 2026 NexSoftX Studio. All rights reserved.</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <button type="button" onclick="navigateToPage('dashboard')" class="hover:text-indigo-600 font-medium">Dashboard</button>
+              <span>•</span>
+              <button type="button" onclick="navigateToPage('user-list')" class="hover:text-indigo-600 font-medium">User List</button>
+              <span>•</span>
+              <button type="button" onclick="navigateToPage('profile-settings')" class="hover:text-indigo-600 font-medium">Profile Setting</button>
+            </div>
+          </footer>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- 3. EDIT USER & LICENSE MODAL (COMPACT LOW-RADIUS DIALOG)          -->
+  <!-- ================================================================= -->
+  <div id="edit-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="surface-card max-w-lg w-full p-5 sm:p-6 border border-slate-200 shadow-xl space-y-4 my-8 bg-white">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-900">Edit User Account &amp; License</h3>
+          <p class="text-[11px] text-slate-500">Modify credentials, activation key, plan, expiry, or PC limit</p>
+        </div>
+        <button type="button" onclick="closeEditModal()" class="p-1.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-800 text-xs">✕</button>
+      </div>
+
+      <input type="hidden" id="edit-original-key" />
+      <input type="hidden" id="edit-original-email" />
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="edit-name" class="block text-xs font-bold text-slate-700 mb-1">Full Name</label>
+          <input id="edit-name" type="text" class="input-light w-full px-3 py-2 text-xs" />
+        </div>
+        <div>
+          <label for="edit-email" class="block text-xs font-bold text-slate-700 mb-1">User Email</label>
+          <input id="edit-email" type="email" class="input-light w-full px-3 py-2 text-xs" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="edit-key" class="block text-xs font-bold text-slate-700 mb-1">Activation Key</label>
+          <div class="flex gap-1">
+            <input id="edit-key" type="text" class="input-light w-full px-2.5 py-2 text-xs mono font-bold text-indigo-700" />
+            <button type="button" onclick="generateRandomKeyField('edit-key')" class="px-2.5 py-2 bg-slate-100 hover:bg-indigo-50 rounded text-xs font-bold text-slate-700 border border-slate-200">New</button>
+          </div>
+        </div>
+        <div>
+          <label for="edit-pass" class="block text-xs font-bold text-slate-700 mb-1">New Password <span class="text-slate-400 font-normal">(optional)</span></label>
+          <input id="edit-pass" type="text" placeholder="Leave blank to keep" class="input-light w-full px-3 py-2 text-xs" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="edit-plan" class="block text-xs font-bold text-slate-700 mb-1">Subscription Plan</label>
+          <select id="edit-plan" onchange="autoSetExpiryFromPlan('edit-plan', 'edit-expires')" class="input-light w-full px-3 py-2 text-xs font-medium">
+            <option value="1-Year Pro License">1-Year Pro License</option>
+            <option value="Lifetime Enterprise Edition">Lifetime Enterprise Edition</option>
+            <option value="6-Month Pro License">6-Month Pro License</option>
+            <option value="Monthly Starter Plan">Monthly Starter Plan</option>
+            <option value="7-Day Trial">7-Day Trial</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="edit-device-limit" class="block text-xs font-bold text-indigo-700 mb-1">Device Limit (PCs)</label>
+          <select id="edit-device-limit" class="input-light w-full px-3 py-2 text-xs font-bold text-indigo-700">
+            <option value="1">1 PC Only</option>
+            <option value="2">2 PCs</option>
+            <option value="3">3 PCs</option>
+            <option value="4">4 PCs</option>
+            <option value="5">5 PCs</option>
+            <option value="6">6 PCs</option>
+            <option value="7">7 PCs</option>
+            <option value="8">8 PCs</option>
+            <option value="9">9 PCs</option>
+            <option value="10">10 PCs</option>
+            <option value="unlimited">Unlimited PCs</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label for="edit-expires" class="block text-xs font-bold text-slate-700">Expiration Date</label>
+            <div class="flex gap-1">
+              <button type="button" onclick="adjustEditExpiry(30)" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">+30d</button>
+              <button type="button" onclick="adjustEditExpiry(-30)" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200">-30d</button>
+              <button type="button" onclick="document.getElementById('edit-expires').value='Lifetime'" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 border border-indigo-200">Lifetime</button>
+            </div>
+          </div>
+          <div class="flex gap-1">
+            <input id="edit-expires" type="text" placeholder="YYYY-MM-DD or Lifetime" class="input-light w-full px-3 py-2 text-xs mono font-semibold" />
+            <input id="edit-expires-picker" type="date" onchange="if(this.value) document.getElementById('edit-expires').value=this.value" class="input-light w-9 px-1 py-1 text-xs cursor-pointer" title="Pick Expiry Date from Calendar" />
+          </div>
+        </div>
+
+        <div>
+          <label for="edit-status" class="block text-xs font-bold text-slate-700 mb-1">Account Status</label>
+          <select id="edit-status" class="input-light w-full px-3 py-2 text-xs font-semibold">
+            <option value="active">Active (Authorized)</option>
+            <option value="blocked">Blocked (Suspended)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="p-3 rounded-md bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <p class="text-xs font-bold text-slate-800">Bound PC Hardware IDs</p>
+          <p id="edit-bound-summary" class="text-[11px] text-slate-500 mono">0 PCs bound</p>
+        </div>
+        <label class="flex items-center gap-1.5 text-xs text-indigo-700 font-bold cursor-pointer">
+          <input type="checkbox" id="edit-clear-hwids" class="rounded border-slate-300 text-indigo-600" />
+          <span>Reset bound PCs on save</span>
+        </label>
+      </div>
+
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button type="button" onclick="closeEditModal()" class="px-3.5 py-2 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Cancel</button>
+        <button type="button" onclick="saveEditedUser()" id="save-edit-btn" class="btn-primary px-5 py-2 text-xs font-bold">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================================================================= -->
+  <!-- 4. DELETE CONFIRMATION MODAL                                      -->
+  <!-- ================================================================= -->
+  <div id="delete-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="surface-card max-w-md w-full p-5 border border-rose-200 shadow-xl space-y-4 bg-white">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-md bg-rose-50 border border-rose-100 flex items-center justify-center text-rose-600 shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+          </svg>
+        </div>
+        <div>
+          <h3 class="text-sm font-extrabold text-slate-900">Delete License &amp; User?</h3>
+          <p id="delete-modal-desc" class="text-xs text-slate-500 mt-0.5">This permanently removes the user and key from cloud storage.</p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-1">
+        <button type="button" onclick="closeDeleteModal()" class="px-3.5 py-2 rounded-md bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">Cancel</button>
+        <button type="button" onclick="confirmDeleteUserAndKey()" class="px-4 py-2 rounded-md bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold">Delete Now</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DEFAULT_DB_URL = "https://mac-changer-pro-default-rtdb.firebaseio.com";
+    let DB_URL = "";
+    let isDemoPreview = false;
+    let currentSection = "dashboard";
+    let failedLoginAttempts = 0;
+    let lockoutUntil = 0;
+    let pendingDeleteTarget = { key: "", email: "" };
+
+    let cachedLicenses = {};
+    let cachedUsers = {};
+    let cachedOrders = {};
+    let cachedChats = {};
+    let activeChatThreadId = "";
+    let cachedAppConfig = {
+      purchase_plan_url: "",
+      help_support_url: "",
+      download_setup_url: "",
+      latest_version: "2.5.0",
+      update_alert_enabled: false,
+      update_force: false,
+      update_title: "New Software Update Available!",
+      update_message: "Download the latest Mac Changer Pro Setup Installer.",
+      payment_numbers: "bKash / Nagad (Personal): 017XXXXXXXX",
+      currency_symbol: "৳",
+      price_monthly: "299",
+      price_6month: "999",
+      extra_6month: "300",
+      price_yearly: "1499",
+      extra_yearly: "450",
+      price_lifetime: "2999",
+      extra_lifetime: "750",
+      telegram_bot_token: "",
+      telegram_chat_id: ""
+    };
+    let activeFilterTab = "all";
+
+    function safeGetStorage(key, fallback = "") {
+      try { return localStorage.getItem(key) || fallback; } catch (e) { return fallback; }
+    }
+    function safeSetStorage(key, value) {
+      try { localStorage.setItem(key, value); } catch (e) {}
+    }
+    function safeRemoveStorage(key) {
+      try { localStorage.removeItem(key); } catch (e) {}
+    }
+
+    function showToast(message, type = "info") {
+      const container = document.getElementById("toast-container");
+      if (!container) return;
+      const toast = document.createElement("div");
+      const accentMap = {
+        success: { bar: "bg-emerald-500", iconBg: "bg-emerald-500/15 text-emerald-700", title: "Success" },
+        error: { bar: "bg-rose-500", iconBg: "bg-rose-500/15 text-rose-700", title: "Security Alert" },
+        info: { bar: "bg-indigo-600", iconBg: "bg-indigo-500/15 text-indigo-700", title: "System Notice" }
+      };
+      const cfg = accentMap[type] || accentMap.info;
+      toast.className = "glass-toast pointer-events-auto relative overflow-hidden p-3.5 pl-4 flex items-start gap-3";
+      toast.innerHTML = `
+        <div class="absolute left-0 top-0 bottom-0 w-1 ${cfg.bar}"></div>
+        <div class="w-7 h-7 rounded-md ${cfg.iconBg} flex items-center justify-center shrink-0 text-xs font-extrabold mt-0.5">
+          ${type === "success" ? "✓" : type === "error" ? "!" : "i"}
+        </div>
+        <div class="flex-1 min-w-0">
+          <p class="text-[11px] font-extrabold text-slate-900 uppercase tracking-wider leading-none">${cfg.title}</p>
+          <p class="text-xs font-medium text-slate-700 mt-1 leading-snug break-words">${message}</p>
+        </div>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = "0";
+        toast.style.transform = "translateY(8px)";
+        toast.style.transition = "all 0.22s ease";
+        setTimeout(() => toast.remove(), 240);
+      }, 3400);
+    }
+
+    function copyTextSafe(text, label = "Key") {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(`${label} copied: ${text}`, "success")).catch(() => fallbackCopy(text, label));
+      } else {
+        fallbackCopy(text, label);
+      }
+    }
+
+    function fallbackCopy(text, label) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); showToast(`${label} copied: ${text}`, "success"); } catch (e) {}
+      ta.remove();
+    }
+
+    async function cloudRequest(base, endpoint, options = {}) {
+      const target = base.replace(/\/$/, "") + "/" + endpoint.replace(/^\//, "");
+      return fetch(target, options);
+    }
+
+    function setCloudErrorBanner(message) {
+      let banner = document.getElementById("cloud-permission-banner");
+      if (!message) {
+        if (banner) banner.remove();
+        return;
+      }
+      if (!banner) {
+        banner = document.createElement("div");
+        banner.id = "cloud-permission-banner";
+        banner.className = "fixed bottom-4 left-1/2 -translate-x-1/2 z-50 max-w-2xl w-[92%] bg-rose-600 text-white px-4 py-3 rounded-lg shadow-xl border border-rose-400 flex items-center justify-between gap-3 text-xs font-semibold";
+        document.body.appendChild(banner);
+      }
+      banner.innerHTML = `<span>⚠️ ${message}</span><button type="button" onclick="this.parentElement.remove()" class="px-2 py-0.5 rounded bg-rose-800 hover:bg-rose-900 text-white text-[11px] font-bold shrink-0">Dismiss</button>`;
+    }
+
+    async function assertCloudResponses(responses, actionName) {
+      const list = Array.isArray(responses) ? responses : [responses];
+      for (const r of list) {
+        if (!r || !r.ok) {
+          const status = r ? r.status : "NETWORK";
+          let detail = "";
+          try {
+            const body = r ? await r.clone().json() : null;
+            if (body && body.error) detail = `: ${body.error}`;
+          } catch (_) {}
+          const msg = (status === 401 || status === 403)
+            ? `Firebase Permission Denied (HTTP ${status}${detail}) while trying to ${actionName}. Please publish permanent Rules in Firebase Console -> Realtime Database -> Rules.`
+            : `Cloud save failed (HTTP ${status}${detail}) while trying to ${actionName}.`;
+          setCloudErrorBanner(msg);
+          showToast(msg, "error");
+          throw new Error(msg);
+        }
+      }
+      setCloudErrorBanner("");
+    }
+
+    async function sha256(str) {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function emailToKey(email) {
+      return email.trim().toLowerCase().replace(/\./g, ",");
+    }
+    function adminKey(user) {
+      const clean = (user || "").trim();
+      return clean.includes(".") ? clean.toLowerCase().replace(/\./g, ",") : clean;
+    }
+
+    function forceSessionLogout(reasonMsg) {
+      safeRemoveStorage("mcp_admin_persistent_auth");
+      const passEl = document.getElementById("admin-pass");
+      if (passEl) passEl.value = "";
+      const dash = document.getElementById("dashboard-screen");
+      const login = document.getElementById("login-screen");
+      if (dash) dash.classList.add("hidden");
+      if (login) login.classList.remove("hidden");
+      const errBox = document.getElementById("login-error");
+      if (errBox && reasonMsg) {
+        errBox.textContent = reasonMsg;
+        errBox.classList.remove("hidden");
+      }
+      if (reasonMsg) showToast(reasonMsg, "error");
+    }
+
+    async function verifyActiveAdminSession() {
+      if (isDemoPreview) return true;
+      const raw = safeGetStorage("mcp_admin_persistent_auth", "");
+      if (!raw) return false;
+      try {
+        const sess = JSON.parse(raw);
+        if (!sess || !sess.loggedIn || !sess.username || !sess.passHash) {
+          forceSessionLogout("Session expired. Please sign in again with the current admin password.");
+          return false;
+        }
+        const baseUrl = (sess.dbUrl || DB_URL || DEFAULT_DB_URL).replace(/\/$/, "");
+        const res = await cloudRequest(baseUrl, `admins/${encodeURIComponent(adminKey(sess.username))}.json`);
+        if (res.status === 401 || res.status === 403) {
+          setCloudErrorBanner("Firebase Permission Denied (401)! Please check Realtime Database Rules.");
+          return false;
+        }
+        if (!res.ok) return true; // temporary network glitch: keep session until next check
+        const adminData = await res.json();
+        if (!adminData || adminData.password_hash !== sess.passHash) {
+          forceSessionLogout("Your session was signed out because the admin password was changed.");
+          return false;
+        }
+        return true;
+      } catch (e) {
+        return true;
+      }
+    }
+    function emailToUnderscoreKey(email) {
+      return email.trim().toLowerCase().replace(/[^a-z0-9]/g, "_");
+    }
+
+    function testConfiguredUrl(inputId) {
+      const el = document.getElementById(inputId);
+      const url = el ? el.value.trim() : "";
+      if (!url || !url.startsWith("http")) {
+        showToast("Please enter a valid URL starting with https:// first.", "error");
+        return;
+      }
+      window.open(url, "_blank", "noopener");
+    }
+
+    function generateRandomKeyField(inputId) {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const seg = () => Array.from({length: 4}, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+      const el = document.getElementById(inputId);
+      if (el) el.value = `MCP-PRO-${seg()}-${seg()}`;
+    }
+
+    function toggleLoginPassVisibility() {
+      const inp = document.getElementById("admin-pass");
+      const btn = document.getElementById("toggle-pass-btn");
+      if (inp.type === "password") { inp.type = "text"; btn.textContent = "Hide"; }
+      else { inp.type = "password"; btn.textContent = "Show"; }
+    }
+
+    function toggleProtectedEndpointBox() {
+      const box = document.getElementById("protected-endpoint-box");
+      if (box) box.classList.toggle("hidden");
+    }
+
+    function toggleSettingsDbUrlMask() {
+      const inp = document.getElementById("settings-db-url");
+      const btn = document.getElementById("mask-toggle-btn");
+      if (inp.type === "password") { inp.type = "text"; btn.textContent = "Hide"; }
+      else { inp.type = "password"; btn.textContent = "Show"; }
+    }
+
+    function saveProtectedEndpoint() {
+      const val = document.getElementById("settings-db-url").value.trim();
+      if (!val) { showToast("Endpoint URL cannot be empty.", "error"); return; }
+      DB_URL = val.replace(/\/$/, "");
+      document.getElementById("db-url").value = DB_URL;
+      safeSetStorage("mcp_firebase_url", DB_URL);
+      showToast("Encrypted Cloud Endpoint updated.", "success");
+    }
+
+    function setRelativeDate(inputId, days) {
+      const d = new Date();
+      d.setDate(d.getDate() + days);
+      document.getElementById(inputId).value = d.toISOString().split("T")[0];
+    }
+
+    function autoSetExpiryFromPlan(planSelectId, expiryInputId) {
+      const val = document.getElementById(planSelectId).value;
+      if (val.includes("Lifetime")) document.getElementById(expiryInputId).value = "Lifetime";
+      else if (val.includes("1-Year")) setRelativeDate(expiryInputId, 365);
+      else if (val.includes("6-Month")) setRelativeDate(expiryInputId, 182);
+      else if (val.includes("Monthly")) setRelativeDate(expiryInputId, 30);
+      else if (val.includes("7-Day")) setRelativeDate(expiryInputId, 7);
+    }
+
+    function adjustEditExpiry(daysDelta) {
+      const inp = document.getElementById("edit-expires");
+      let baseDate = new Date();
+      if (inp.value && inp.value !== "Lifetime" && !isNaN(Date.parse(inp.value))) {
+        baseDate = new Date(inp.value);
+      }
+      baseDate.setDate(baseDate.getDate() + daysDelta);
+      inp.value = baseDate.toISOString().split("T")[0];
+    }
+
+    // Separate Page Navigation & URL Routing
+    function navigateToPage(section) {
+      try {
+        if (window.location.hash !== `#/${section}`) {
+          history.pushState({ page: section }, "", `#/${section}`);
+        }
+      } catch (e) {
+        window.location.hash = `#/${section}`;
+      }
+      switchSection(section);
+    }
+
+    let allAccountsFilter = "all";
+
+    function switchSection(section) {
+      const validPages = ["dashboard", "add-user", "user-list", "all-users", "store-orders", "live-chat", "profile-settings"];
+      if (!validPages.includes(section)) section = "dashboard";
+      currentSection = section;
+
+      const pageTitles = {
+        "dashboard": "Dashboard — Mac Changer Pro Admin",
+        "add-user": "Add New User — Mac Changer Pro Admin",
+        "user-list": "Licensed User List — Mac Changer Pro Admin",
+        "all-users": "All Registered Accounts — Mac Changer Pro Admin",
+        "store-orders": "Orders & Packages — Mac Changer Pro Admin",
+        "live-chat": "Live Chat & Telegram — Mac Changer Pro Admin",
+        "profile-settings": "Links, Update & Settings — Mac Changer Pro Admin"
+      };
+      document.title = pageTitles[section] || "Mac Changer Pro Admin";
+
+      validPages.forEach(s => {
+        const el = document.getElementById(`section-${s}`);
+        const menuBtn = document.getElementById(`menu-${s}`);
+        if (el) {
+          if (s === section) el.classList.remove("hidden");
+          else el.classList.add("hidden");
+        }
+        if (menuBtn) {
+          if (s === section) {
+            menuBtn.className = "sidebar-link sidebar-link-active w-full flex items-center justify-between px-3 py-2 text-xs";
+          } else {
+            menuBtn.className = "sidebar-link sidebar-link-inactive w-full flex items-center justify-between px-3 py-2 text-xs";
+          }
+        }
+      });
+
+      if (section === "profile-settings" || section === "store-orders" || section === "live-chat") {
+        populateConfigInputsFromCache();
+      }
+      if (section === "live-chat") {
+        renderAdminChatThreads();
+      }
+    }
+
+    window.addEventListener("popstate", () => {
+      const h = (window.location.hash || "").replace(/^#\/?/, "");
+      if (h) switchSection(h);
+    });
+    window.addEventListener("hashchange", () => {
+      const h = (window.location.hash || "").replace(/^#\/?/, "");
+      if (h) switchSection(h);
+    });
+
+    function populateConfigInputsFromCache() {
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el && v !== undefined) el.value = v; };
+      setVal("cfg-purchase-url", cachedAppConfig.purchase_plan_url || "");
+      setVal("cfg-help-url", cachedAppConfig.help_support_url || "");
+      setVal("cfg-download-url", cachedAppConfig.download_setup_url || "");
+      setVal("cfg-latest-version", cachedAppConfig.latest_version || "2.5.0");
+      setVal("cfg-update-title", cachedAppConfig.update_title || "New Software Update Available!");
+      setVal("cfg-update-msg", cachedAppConfig.update_message || "");
+      const modeSel = document.getElementById("cfg-update-mode");
+      if (modeSel) {
+        if (!cachedAppConfig.update_alert_enabled) modeSel.value = "off";
+        else if (cachedAppConfig.update_force) modeSel.value = "force";
+        else modeSel.value = "optional";
+      }
+      setVal("cfg-payment-numbers", cachedAppConfig.payment_numbers || "bKash / Nagad (Personal): 017XXXXXXXX");
+      setVal("cfg-currency-symbol", cachedAppConfig.currency_symbol || "৳");
+      setVal("cfg-price-monthly", cachedAppConfig.price_monthly || "299");
+      setVal("cfg-price-6month", cachedAppConfig.price_6month || "999");
+      setVal("cfg-extra-6month", cachedAppConfig.extra_6month || "300");
+      setVal("cfg-price-yearly", cachedAppConfig.price_yearly || "1499");
+      setVal("cfg-extra-yearly", cachedAppConfig.extra_yearly || "450");
+      setVal("cfg-price-lifetime", cachedAppConfig.price_lifetime || "2999");
+      setVal("cfg-extra-lifetime", cachedAppConfig.extra_lifetime || "750");
+      setVal("cfg-tg-token", cachedAppConfig.telegram_bot_token || "");
+      setVal("cfg-tg-chatid", cachedAppConfig.telegram_chat_id || "");
+      setVal("settings-db-url", DB_URL || DEFAULT_DB_URL);
+    }
+
+    function toggleMobileAdminSidebar() {
+      const sb = document.getElementById("admin-left-sidebar");
+      if (sb) sb.classList.toggle("hidden");
+    }
+
+    function openProfileSubItem(target) {
+      navigateToPage("profile-settings");
+      const map = { redirect: "settings-card-redirect", update: "settings-card-update", security: "settings-card-security" };
+      const card = document.getElementById(map[target] || "settings-card-redirect");
+      if (card) card.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
+    function openAppLinksModal() { openProfileSubItem("redirect"); }
+    function openAdminPasswordModal() { openProfileSubItem("security"); }
+
+    function syncSearchInputs(val) {
+      const s1 = document.getElementById("search-box");
+      const s2 = document.getElementById("header-quick-search");
+      if (s1 && s1.value !== val) s1.value = val;
+      if (s2 && s2.value !== val) s2.value = val;
+      renderLicensesTable();
+    }
+
+    async function syncKeyToLocalDesktopApp(licenseKey, recordData) {
+      if (isDemoPreview) return;
+      try {
+        await fetch("http://127.0.0.1:49221/sync_license", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ key: licenseKey, data: recordData, db_url: DB_URL })
+        });
+      } catch (e) {}
+    }
+
+    async function syncConfigToLocalDesktopApp(configData) {
+      if (isDemoPreview) return;
+      try {
+        await fetch("http://127.0.0.1:49221/sync_config", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ app_config: configData, db_url: DB_URL })
+        });
+      } catch (e) {}
+    }
+
+    // Persistent Admin Session Check on Page Load / Reload
+    window.addEventListener("DOMContentLoaded", async () => {
+      const savedUrl = safeGetStorage("mcp_firebase_url", DEFAULT_DB_URL);
+      document.getElementById("db-url").value = savedUrl;
+      DB_URL = savedUrl;
+      generateRandomKeyField("new-key");
+      const todayIso = new Date().toISOString().split("T")[0];
+      const sd = document.getElementById("new-start-date");
+      if (sd) sd.value = todayIso;
+      autoSetExpiryFromPlan("new-plan", "new-expires");
+
+      // Check URL query param `?page=...` or hash `#/...`
+      const urlParams = new URLSearchParams(window.location.search);
+      const initialPage = urlParams.get("page") || (window.location.hash || "").replace(/^#\/?/, "") || "dashboard";
+
+      // Restore persistent admin session ONLY if passHash still matches live Firebase!
+      const savedSessionRaw = safeGetStorage("mcp_admin_persistent_auth", "");
+      if (savedSessionRaw) {
+        try {
+          const sess = JSON.parse(savedSessionRaw);
+          if (sess && sess.loggedIn && sess.username) {
+            DB_URL = sess.dbUrl || savedUrl;
+            document.getElementById("db-url").value = DB_URL;
+            const validSession = await verifyActiveAdminSession();
+            if (validSession) {
+              const hdrAdmin = document.getElementById("header-admin-name");
+              if (hdrAdmin) hdrAdmin.textContent = sess.username;
+              document.getElementById("login-screen").classList.add("hidden");
+              document.getElementById("dashboard-screen").classList.remove("hidden");
+              switchSection(initialPage);
+              await fetchAllData();
+            }
+          }
+        } catch (e) {}
+      }
+
+      // Live background sync for orders & live chat every 4 seconds
+      setInterval(() => {
+        if (!document.getElementById("dashboard-screen").classList.contains("hidden")) {
+          fetchAllData(true);
+        }
+      }, 4000);
+    });
+
+    async function loginAdmin() {
+      const now = Date.now();
+      const errBox = document.getElementById("login-error");
+      errBox.classList.add("hidden");
+
+      if (now < lockoutUntil) {
+        const waitSec = Math.ceil((lockoutUntil - now) / 1000);
+        errBox.textContent = `Security Lockout: Too many failed attempts. Please wait ${waitSec}s.`;
+        errBox.classList.remove("hidden");
+        showToast(`Locked out for ${waitSec}s due to failed attempts.`, "error");
+        return;
+      }
+
+      const rawUrl = (document.getElementById("db-url").value.trim() || DEFAULT_DB_URL).replace(/\/$/, "");
+      const user = document.getElementById("admin-user").value.trim();
+      const pass = document.getElementById("admin-pass").value;
+
+      if (!user || !pass) {
+        errBox.textContent = "Please enter both Admin Username and Password.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+
+      try {
+        const res = await cloudRequest(rawUrl, `admins/${encodeURIComponent(adminKey(user))}.json`);
+        if (res.status === 401 || res.status === 403) {
+          throw new Error("Firebase Permission Denied (401)! Your Realtime Database Rules expired. Open Firebase Console -> Realtime Database -> Rules and publish permanent rules.");
+        }
+        if (!res.ok) throw new Error(`Cloud authentication server error (HTTP ${res.status}).`);
+        const adminData = await res.json();
+        if (adminData && typeof adminData === "object" && adminData.error) {
+          throw new Error(`Firebase Error: ${adminData.error}`);
+        }
+        const passHash = await sha256(pass);
+
+        if (!adminData) {
+          const checkAll = await cloudRequest(rawUrl, 'admins.json');
+          if (!checkAll.ok) throw new Error(`Firebase read failed (HTTP ${checkAll.status}). Check Database Rules.`);
+          const allAdmins = await checkAll.json();
+          if (!allAdmins) {
+            const createRes = await cloudRequest(rawUrl, `admins/${encodeURIComponent(adminKey(user))}.json`, {
+              method: "PUT",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ password_hash: passHash, role: "superadmin", created_at: new Date().toISOString() })
+            });
+            if (!createRes.ok) throw new Error(`Could not initialize admin account (HTTP ${createRes.status}). Check Firebase Write Rules.`);
+          } else {
+            throw new Error("Invalid Admin Username or Password.");
+          }
+        } else if (adminData.password_hash !== passHash) {
+          throw new Error("Invalid Admin Username or Password.");
+        }
+
+        failedLoginAttempts = 0;
+        document.getElementById("attempt-counter").textContent = "0 / 5 attempts";
+        isDemoPreview = false;
+        DB_URL = rawUrl;
+        safeSetStorage("mcp_firebase_url", DB_URL);
+        // Save persistent session in localStorage so reloading never logs out!
+        safeSetStorage("mcp_admin_persistent_auth", JSON.stringify({
+          loggedIn: true,
+          username: user,
+          passHash: passHash,
+          dbUrl: DB_URL,
+          savedAt: new Date().toISOString()
+        }));
+
+        const hdrAdmin = document.getElementById("header-admin-name");
+        if (hdrAdmin) hdrAdmin.textContent = user;
+        document.getElementById("login-screen").classList.add("hidden");
+        document.getElementById("dashboard-screen").classList.remove("hidden");
+        const targetPage = (window.location.hash || "").replace(/^#\/?/, "") || "dashboard";
+        navigateToPage(targetPage);
+        await fetchAllData();
+        showToast("Signed in! Session will stay active across reloads until you click Log Out.", "success");
+      } catch (err) {
+        failedLoginAttempts++;
+        document.getElementById("attempt-counter").textContent = `${failedLoginAttempts} / 5 attempts`;
+        if (failedLoginAttempts >= 5) {
+          lockoutUntil = Date.now() + 30000;
+          failedLoginAttempts = 0;
+          errBox.textContent = "Maximum login attempts exceeded. Gateway locked for 30 seconds.";
+        } else {
+          errBox.textContent = err.message;
+        }
+        errBox.classList.remove("hidden");
+        showToast(err.message, "error");
+      }
+    }
+
+    function logoutAdmin() {
+      safeRemoveStorage("mcp_admin_persistent_auth");
+      document.getElementById("admin-pass").value = "";
+      document.getElementById("dashboard-screen").classList.add("hidden");
+      document.getElementById("login-screen").classList.remove("hidden");
+      showToast("Logged out securely.", "info");
+    }
+
+    function normalizeBoundHwids(lic) {
+      let list = [];
+      if (Array.isArray(lic.bound_hwids)) {
+        list = lic.bound_hwids.filter(Boolean);
+      } else if (lic.bound_hwids && typeof lic.bound_hwids === "object") {
+        list = Object.values(lic.bound_hwids).filter(Boolean);
+      }
+      const legacy = (lic.bound_hwid || "").trim();
+      if (legacy && !legacy.endsWith("PCs Bound") && !list.includes(legacy)) list.push(legacy);
+      return list;
+    }
+
+    async function fetchAllData(silent = false) {
+      if (isDemoPreview) {
+        renderLicensesTable();
+        return;
+      }
+      const sessionStillValid = await verifyActiveAdminSession();
+      if (!sessionStillValid) return;
+      try {
+        const [licRes, usrRes, cfgRes, ordRes, chatRes] = await Promise.all([
+          cloudRequest(DB_URL, 'licenses.json'),
+          cloudRequest(DB_URL, 'users.json'),
+          cloudRequest(DB_URL, 'app_config.json'),
+          cloudRequest(DB_URL, 'orders.json'),
+          cloudRequest(DB_URL, 'chats.json')
+        ]);
+        const allRes = [licRes, usrRes, cfgRes, ordRes, chatRes];
+        const deniedRes = allRes.find(r => r.status === 401 || r.status === 403);
+        if (deniedRes) {
+          const permMsg = "Firebase Permission Denied (401)! Realtime Database Rules expired. Open Firebase Console -> Realtime Database -> Rules and publish permanent rules.";
+          setCloudErrorBanner(permMsg);
+          if (!silent) showToast(permMsg, "error");
+          return;
+        }
+        const failedRes = allRes.find(r => !r.ok);
+        if (failedRes) {
+          if (!silent) showToast(`Cloud sync failed (HTTP ${failedRes.status}).`, "error");
+          return;
+        }
+        setCloudErrorBanner("");
+
+        const safeMap = (obj) => (obj && typeof obj === "object" && !obj.error) ? obj : {};
+        cachedLicenses = safeMap(await licRes.json());
+        cachedUsers = safeMap(await usrRes.json());
+        cachedOrders = safeMap(await ordRes.json());
+        cachedChats = safeMap(await chatRes.json());
+        const cfg = await cfgRes.json();
+        if (cfg && typeof cfg === "object" && !cfg.error) {
+          cachedAppConfig = { ...cachedAppConfig, ...cfg };
+        }
+        if (!silent) populateConfigInputsFromCache();
+        renderLicensesTable();
+        renderAllRegisteredAccountsTable();
+        renderOrdersTable();
+        renderAdminChatThreads();
+        if (!silent) {
+          for (const [k, v] of Object.entries(cachedLicenses)) {
+            syncKeyToLocalDesktopApp(k, v);
+          }
+          syncConfigToLocalDesktopApp(cachedAppConfig);
+        }
+      } catch (e) {
+        if (!silent) showToast("Cloud sync failed. Check network connection.", "error");
+      }
+    }
+
+    function setFilterTab(tab) {
+      activeFilterTab = tab;
+      ["all", "active", "blocked", "multipc"].forEach(t => {
+        const el = document.getElementById(`tab-${t}`);
+        if (el) el.className = (t === tab) ? "pill-tab-active px-3 py-1 text-xs font-bold transition" : "pill-tab-inactive px-3 py-1 text-xs font-semibold transition";
+        const dEl = document.getElementById(`dash-tab-${t}`);
+        if (dEl) dEl.className = (t === tab) ? "pill-tab-active px-2.5 py-1 text-[11px] font-bold transition" : "pill-tab-inactive px-2.5 py-1 text-[11px] font-semibold transition";
+      });
+      renderLicensesTable();
+    }
+
+    function buildCompactRowHtml(key, lic) {
+      const isBlocked = lic.status === "blocked";
+      const hwids = normalizeBoundHwids(lic);
+      const rawLimit = String(lic.device_limit || "1");
+      const limitDisplay = rawLimit.toLowerCase() === "unlimited" ? "Unlimited" : `${rawLimit} PC${rawLimit === "1" ? "" : "s"}`;
+
+      const statusBadge = isBlocked
+        ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-rose-50 text-rose-700 border border-rose-200"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>Blocked</span>`
+        : `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Active</span>`;
+
+      const initials = (lic.name || "U").split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase();
+      const inlineHwids = hwids.length > 0
+        ? hwids.map(h => `<span class="px-1.5 py-0.5 rounded bg-slate-100 border border-slate-200 text-[10px] mono font-semibold text-slate-700">${h}</span>`).join(" ")
+        : `<span class="text-[10px] text-slate-400 italic">Unbound</span>`;
+
+      return `
+        <tr class="hover:bg-indigo-50/30 transition">
+          <td class="py-2 px-3">
+            <div class="flex items-center gap-2">
+              <div class="w-6 h-6 rounded bg-indigo-50 border border-indigo-100 text-indigo-600 font-bold text-[10px] flex items-center justify-center shrink-0">${initials}</div>
+              <span class="font-bold text-slate-900 text-xs">${lic.name || "Pro User"}</span>
+            </div>
+          </td>
+          <td class="py-2 px-2.5"><span class="text-slate-600 text-[11px] font-medium">${lic.email || "—"}</span></td>
+          <td class="py-2 px-2.5">
+            <div class="inline-flex items-center gap-1">
+              <span class="mono text-[11px] font-bold text-indigo-700 bg-indigo-50/80 border border-indigo-200/80 px-2 py-0.5 rounded">${key}</span>
+              <button type="button" onclick="copyTextSafe('${key}', 'Key')" class="px-1.5 py-0.5 rounded bg-slate-100 hover:bg-indigo-100 text-slate-600 hover:text-indigo-700 text-[10px] font-semibold transition">Copy</button>
+            </div>
+          </td>
+          <td class="py-2 px-2.5"><span class="font-semibold text-slate-800 text-[11px]">${lic.plan || "Pro License"}</span></td>
+          <td class="py-2 px-2.5"><span class="text-[11px] font-semibold text-slate-700 mono">${lic.expires || "Lifetime"}</span></td>
+          <td class="py-2 px-2.5">
+            <div class="flex flex-wrap items-center gap-1">
+              <span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200/80 text-sky-700 text-[10px] font-bold mono">${hwids.length}/${limitDisplay}</span>
+              ${inlineHwids}
+            </div>
+          </td>
+          <td class="py-2 px-2.5">${statusBadge}</td>
+          <td class="py-2 px-3 text-right">
+            <div class="inline-flex items-center justify-end gap-1 whitespace-nowrap">
+              <button type="button" onclick="openEditModal('${key}')" class="px-2 py-1 rounded text-[11px] font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 transition">Edit</button>
+              <button type="button" onclick="toggleBlockStatus('${key}', '${isBlocked ? "active" : "blocked"}')" class="px-2 py-1 rounded text-[11px] font-semibold transition ${isBlocked ? "bg-emerald-50 text-emerald-700 hover:bg-emerald-100 border border-emerald-200" : "bg-amber-50 text-amber-700 hover:bg-amber-100 border border-amber-200"}">${isBlocked ? "Unblock" : "Block"}</button>
+              <button type="button" onclick="resetHwid('${key}')" class="px-2 py-1 rounded text-[11px] font-semibold bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 transition">Reset PC</button>
+              <button type="button" onclick="deleteUserAndKey('${key}', '${lic.email || ""}')" class="px-2 py-1 rounded text-[11px] font-semibold bg-rose-50 text-rose-700 hover:bg-rose-100 border border-rose-200 transition">Delete</button>
+            </div>
+          </td>
+        </tr>
+      `;
+    }
+
+
+    function setAllAccountsFilter(f) {
+      allAccountsFilter = f;
+      ["all", "subscribed", "unsubscribed"].forEach(k => {
+        const btn = document.getElementById(`acc-tab-${k}`);
+        if (btn) {
+          btn.className = (k === f)
+            ? "pill-tab-active px-3 py-1 text-xs font-bold transition"
+            : "pill-tab-inactive px-3 py-1 text-xs font-semibold transition";
+        }
+      });
+      renderAllRegisteredAccountsTable();
+    }
+
+    function renderAllRegisteredAccountsTable() {
+      const tbody = document.getElementById("all-accounts-tbody");
+      if (!tbody) return;
+
+      // Merge cachedUsers (portal signups) and cachedLicenses (issued keys) by email
+      const accountMap = new Map();
+
+      Object.values(cachedUsers || {}).forEach(u => {
+        if (!u || typeof u !== "object") return;
+        const email = (u.email || "").trim().toLowerCase();
+        if (!email) return;
+        const existing = accountMap.get(email) || {};
+        accountMap.set(email, { ...existing, ...u, email });
+      });
+
+      Object.entries(cachedLicenses || {}).forEach(([key, lic]) => {
+        if (!lic || typeof lic !== "object") return;
+        const email = (lic.email || "").trim().toLowerCase() || `key_${key.toLowerCase()}`;
+        const existing = accountMap.get(email) || {};
+        accountMap.set(email, {
+          ...existing,
+          ...lic,
+          email: lic.email || existing.email || "—",
+          license_key: key,
+          status: lic.status || "active"
+        });
+      });
+
+      const allList = Array.from(accountMap.values()).map(acc => {
+        const key = (acc.license_key || "").trim();
+        const rawStatus = String(acc.status || "").toLowerCase();
+        const rawPlan = String(acc.plan || "").toLowerCase();
+        const hasSubscription = Boolean(
+          key &&
+          key !== "NONE" &&
+          key !== "UNSUBSCRIBED" &&
+          rawStatus !== "unsubscribed" &&
+          !rawPlan.includes("no active") &&
+          Boolean(cachedLicenses[key] || rawStatus === "active" || rawStatus === "blocked")
+        );
+        return {
+          ...acc,
+          hasSubscription,
+          isBlocked: rawStatus === "blocked"
+        };
+      }).sort((a, b) => (b.created_at || "").localeCompare(a.created_at || ""));
+
+      const totalCount = allList.length;
+      const subCount = allList.filter(a => a.hasSubscription).length;
+      const unsubCount = totalCount - subCount;
+
+      const elTot = document.getElementById("all-acc-total");
+      const elSub = document.getElementById("all-acc-subscribed");
+      const elUnsub = document.getElementById("all-acc-unsubscribed");
+      const sideBadge = document.getElementById("sidebar-all-accounts-count");
+      if (elTot) elTot.textContent = totalCount;
+      if (elSub) elSub.textContent = subCount;
+      if (elUnsub) elUnsub.textContent = unsubCount;
+      if (sideBadge) sideBadge.textContent = totalCount;
+
+      const q = (document.getElementById("all-accounts-search")?.value || "").trim().toLowerCase();
+      const filtered = allList.filter(acc => {
+        if (allAccountsFilter === "subscribed" && !acc.hasSubscription) return false;
+        if (allAccountsFilter === "unsubscribed" && acc.hasSubscription) return false;
+        if (!q) return true;
+        return (
+          (acc.name || acc.full_name || "").toLowerCase().includes(q) ||
+          (acc.email || "").toLowerCase().includes(q) ||
+          (acc.license_key || "").toLowerCase().includes(q) ||
+          (acc.plan || "").toLowerCase().includes(q) ||
+          (acc.hasSubscription ? "subscribed active" : "unsubscribed account only").includes(q)
+        );
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="py-10 text-center text-slate-400 text-xs">No matching accounts found.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(acc => {
+        const displayName = acc.name || acc.full_name || "Portal User";
+        const initials = displayName.split(" ").map(w => w[0]).join("").slice(0, 2).toUpperCase() || "U";
+        const joinedDate = acc.created_at ? acc.created_at.slice(0, 10) : "—";
+        const key = acc.license_key || "";
+        const hwids = normalizeBoundHwids(acc);
+        const devLimit = acc.device_limit || (acc.hasSubscription ? "1" : "0");
+
+        let subBadge = "";
+        if (acc.isBlocked) {
+          subBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-50 text-rose-700 border border-rose-200"><span class="w-1.5 h-1.5 rounded-full bg-rose-500"></span>Blocked</span>`;
+        } else if (acc.hasSubscription) {
+          subBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-50 text-emerald-700 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Subscribed (Has Plan)</span>`;
+        } else {
+          subBadge = `<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-50 text-amber-800 border border-amber-200"><span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Unsubscribed (Account Only)</span>`;
+        }
+
+        const planCell = acc.hasSubscription
+          ? `<div class="leading-tight">
+               <p class="font-bold text-slate-800 text-[11px]">${acc.plan || "Pro License"}</p>
+               <p class="text-[10px] text-slate-500 mono">Exp: ${acc.expires || acc.expires_at || "Lifetime"}</p>
+             </div>`
+          : `<span class="text-[11px] text-amber-700 font-semibold italic">No Subscription Purchased Yet</span>`;
+
+        const keyCell = acc.hasSubscription && key
+          ? `<div class="inline-flex items-center gap-1.5">
+               <span class="mono text-[11px] font-bold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2 py-0.5 rounded">${key}</span>
+               <span class="px-1.5 py-0.5 rounded bg-sky-50 border border-sky-200 text-sky-700 text-[10px] font-bold mono">${hwids.length}/${devLimit} PC</span>
+             </div>`
+          : `<span class="text-[11px] text-slate-400 italic">No Key Issued (0 PC)</span>`;
+
+        const safeEmail = (acc.email || "").replace(/'/g, "\'");
+        const safeName = displayName.replace(/'/g, "\'");
+
+        const actionsCell = acc.hasSubscription && key
+          ? `<div class="inline-flex items-center justify-end gap-1">
+               <button type="button" onclick="openEditModal('${key}')" class="px-2 py-1 rounded text-[11px] font-semibold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200">Edit Plan</button>
+               <button type="button" onclick="toggleBlockStatus('${key}', '${acc.isBlocked ? "active" : "blocked"}')" class="px-2 py-1 rounded text-[11px] font-semibold ${acc.isBlocked ? "bg-emerald-50 text-emerald-700 border border-emerald-200" : "bg-amber-50 text-amber-700 border border-amber-200"}">${acc.isBlocked ? "Unblock" : "Block"}</button>
+               <button type="button" onclick="deleteUserAndKey('${key}', '${safeEmail}')" class="px-2 py-1 rounded text-[11px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">Delete</button>
+             </div>`
+          : `<div class="inline-flex items-center justify-end gap-1.5">
+               <button type="button" onclick="grantPlanToUnsubscribedUser('${safeEmail}', '${safeName}')" class="btn-primary px-2.5 py-1 text-[11px] font-bold">+ Activate Plan / Issue Key</button>
+               <button type="button" onclick="deleteRegisteredAccountOnly('${safeEmail}')" class="px-2 py-1 rounded text-[11px] font-semibold bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200">Delete Account</button>
+             </div>`;
+
+        return `
+          <tr class="hover:bg-indigo-50/30 transition">
+            <td class="py-2.5 px-3">
+              <div class="flex items-center gap-2">
+                <div class="w-7 h-7 rounded bg-indigo-50 border border-indigo-100 text-indigo-600 font-bold text-[10px] flex items-center justify-center shrink-0">${initials}</div>
+                <div class="leading-tight">
+                  <p class="font-bold text-slate-900 text-xs">${displayName}</p>
+                  <p class="text-[10px] text-slate-400 mono">Joined: ${joinedDate}</p>
+                </div>
+              </div>
+            </td>
+            <td class="py-2.5 px-2.5"><span class="text-slate-700 text-[11px] font-semibold mono">${acc.email || "—"}</span></td>
+            <td class="py-2.5 px-2.5">${subBadge}</td>
+            <td class="py-2.5 px-2.5">${planCell}</td>
+            <td class="py-2.5 px-2.5">${keyCell}</td>
+            <td class="py-2.5 px-3 text-right">${actionsCell}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function grantPlanToUnsubscribedUser(email, name) {
+      navigateToPage("add-user");
+      const nEl = document.getElementById("new-name");
+      const eEl = document.getElementById("new-email");
+      if (nEl) nEl.value = name || "";
+      if (eEl) eEl.value = email || "";
+      generateRandomKeyField("new-key");
+      showToast(`Pre-filled ${name} (${email}). Choose their Plan & click Create User to activate their subscription!`, "info");
+    }
+
+    async function deleteRegisteredAccountOnly(email) {
+      if (!email) return;
+      try {
+        await Promise.all([
+          cloudRequest(DB_URL, `users/${encodeURIComponent(emailToKey(email))}.json`, { method: "DELETE" }),
+          cloudRequest(DB_URL, `users/${encodeURIComponent(emailToUnderscoreKey(email))}.json`, { method: "DELETE" })
+        ]);
+        showToast(`Deleted portal account ${email}.`, "success");
+        await fetchAllData();
+      } catch (e) {
+        showToast("Failed to delete account.", "error");
+      }
+    }
+
+    function renderLicensesTable() {
+      const tbody = document.getElementById("licenses-tbody");
+      const recentTbody = document.getElementById("recent-licenses-tbody");
+      const query = ((document.getElementById("search-box") && document.getElementById("search-box").value) || "").toLowerCase();
+      const keys = Object.keys(cachedLicenses);
+
+      let total = keys.length, active = 0, blocked = 0, totalPcs = 0;
+      keys.forEach(k => {
+        const lic = cachedLicenses[k] || {};
+        if (lic.status === "blocked") blocked++; else active++;
+        totalPcs += normalizeBoundHwids(lic).length;
+      });
+
+      document.getElementById("stat-total").textContent = total;
+      document.getElementById("stat-active").textContent = active;
+      document.getElementById("stat-pcs").textContent = totalPcs;
+      document.getElementById("stat-blocked").textContent = blocked;
+
+      const pillAll = document.getElementById("pill-count-all");
+      if (pillAll) pillAll.textContent = total;
+      const sideCount = document.getElementById("sidebar-user-count");
+      if (sideCount) sideCount.textContent = total;
+
+      const sortedKeys = [...keys].sort((a, b) => {
+        const ca = (cachedLicenses[a] && cachedLicenses[a].created_at) || "";
+        const cb = (cachedLicenses[b] && cachedLicenses[b].created_at) || "";
+        return cb.localeCompare(ca);
+      });
+
+      const filtered = sortedKeys.filter(k => {
+        const lic = cachedLicenses[k] || {};
+        const status = lic.status || "active";
+        const limitStr = String(lic.device_limit || "1").toLowerCase();
+        const hwids = normalizeBoundHwids(lic);
+
+        if (activeFilterTab === "active" && status === "blocked") return false;
+        if (activeFilterTab === "blocked" && status !== "blocked") return false;
+        if (activeFilterTab === "multipc" && limitStr === "1") return false;
+        if (!query) return true;
+        return (
+          k.toLowerCase().includes(query) ||
+          (lic.email || "").toLowerCase().includes(query) ||
+          (lic.name || "").toLowerCase().includes(query) ||
+          (lic.plan || "").toLowerCase().includes(query) ||
+          hwids.join(" ").toLowerCase().includes(query)
+        );
+      });
+
+      const showingBadge = document.getElementById("showing-count-badge");
+      if (showingBadge) showingBadge.textContent = `Showing ${filtered.length} of ${total}`;
+      const recentTen = filtered.slice(0, 10);
+      const recentBadge = document.getElementById("recent-count-badge");
+      if (recentBadge) recentBadge.textContent = `Showing ${recentTen.length} Recent`;
+
+      if (filtered.length === 0) {
+        const emptyRow = `<tr><td colspan="8" class="py-8 text-center text-slate-400 text-xs">No matching users or activation keys found.</td></tr>`;
+        if (tbody) tbody.innerHTML = emptyRow;
+        if (recentTbody) recentTbody.innerHTML = emptyRow;
+        return;
+      }
+
+      if (recentTbody) recentTbody.innerHTML = recentTen.map(k => buildCompactRowHtml(k, cachedLicenses[k] || {})).join("");
+      if (tbody) tbody.innerHTML = filtered.map(k => buildCompactRowHtml(k, cachedLicenses[k] || {})).join("");
+    }
+
+    async function createUserAndLicense() {
+      const name = document.getElementById("new-name").value.trim() || "Pro Customer";
+      const email = document.getElementById("new-email").value.trim().toLowerCase();
+      const pass = document.getElementById("new-pass").value;
+      const plan = document.getElementById("new-plan").value;
+      const deviceLimit = document.getElementById("new-device-limit").value;
+      const expires = document.getElementById("new-expires").value.trim() || "2027-12-31";
+      const key = document.getElementById("new-key").value.trim().toUpperCase();
+      const fb = document.getElementById("create-feedback");
+
+      if (!email || !pass || !key) {
+        fb.textContent = "Please fill in User Email, Password, and Activation Key.";
+        fb.className = "p-3 rounded-md text-xs font-semibold bg-rose-50 border border-rose-200 text-rose-700 block";
+        showToast("Please complete Email, Password & Key fields.", "error");
+        return;
+      }
+
+      const passHash = await sha256(pass);
+      const startDateEl = document.getElementById("new-start-date");
+      const startDate = (startDateEl && startDateEl.value) ? startDateEl.value : new Date().toISOString().split("T")[0];
+      const record = {
+        name,
+        full_name: name,
+        email,
+        password_hash: passHash,
+        password_sha256: passHash,
+        plan,
+        start_date: startDate,
+        expires,
+        expires_at: expires,
+        status: "active",
+        device_limit: deviceLimit,
+        bound_hwid: "",
+        bound_hwids: [],
+        license_key: key,
+        created_at: new Date().toISOString()
+      };
+
+      try {
+        const writeRes = await Promise.all([
+          cloudRequest(DB_URL, `licenses/${encodeURIComponent(key)}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(record) }),
+          cloudRequest(DB_URL, `users/${encodeURIComponent(emailToKey(email))}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(record) }),
+          cloudRequest(DB_URL, `users/${encodeURIComponent(emailToUnderscoreKey(email))}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(record) })
+        ]);
+        await assertCloudResponses(writeRes, "create user & license");
+      } catch (e) {
+        fb.textContent = e.message;
+        fb.className = "p-3 rounded-md text-xs font-semibold bg-rose-50 border border-rose-200 text-rose-700 block";
+        return;
+      }
+      await syncKeyToLocalDesktopApp(key, record);
+
+      fb.innerHTML = `Created <strong>${name} (${email})</strong> with key <span class="mono font-bold text-indigo-700">${key}</span>.`;
+      fb.className = "p-3 rounded-md text-xs font-semibold bg-emerald-50 border border-emerald-200 text-emerald-800 block";
+
+      document.getElementById("new-name").value = "";
+      document.getElementById("new-email").value = "";
+      document.getElementById("new-pass").value = "";
+      generateRandomKeyField("new-key");
+      showToast(`Created user ${name} (${key})`, "success");
+      await fetchAllData();
+    }
+
+    function openEditModal(key) {
+      const lic = cachedLicenses[key];
+      if (!lic) return;
+      const hwids = normalizeBoundHwids(lic);
+
+      document.getElementById("edit-original-key").value = key;
+      document.getElementById("edit-original-email").value = lic.email || "";
+      document.getElementById("edit-name").value = lic.name || "";
+      document.getElementById("edit-email").value = lic.email || "";
+      document.getElementById("edit-key").value = key;
+      document.getElementById("edit-pass").value = "";
+
+      const planSel = document.getElementById("edit-plan");
+      planSel.value = lic.plan || "1-Year Pro License";
+      if (!planSel.value) planSel.value = "1-Year Pro License";
+
+      const limSel = document.getElementById("edit-device-limit");
+      limSel.value = String(lic.device_limit || "1").toLowerCase();
+      if (!limSel.value) limSel.value = "1";
+
+      document.getElementById("edit-expires").value = lic.expires || "2027-12-31";
+      document.getElementById("edit-status").value = lic.status || "active";
+      document.getElementById("edit-clear-hwids").checked = false;
+      document.getElementById("edit-bound-summary").textContent =
+        hwids.length > 0 ? `${hwids.length} bound: ${hwids.join(", ")}` : "0 PCs currently bound";
+
+      document.getElementById("edit-modal").classList.remove("hidden");
+    }
+
+    function closeEditModal() { document.getElementById("edit-modal").classList.add("hidden"); }
+
+    async function saveEditedUser() {
+      const origKey = document.getElementById("edit-original-key").value.trim().toUpperCase();
+      const origEmail = document.getElementById("edit-original-email").value.trim().toLowerCase();
+      const newName = document.getElementById("edit-name").value.trim() || "Pro User";
+      const newEmail = document.getElementById("edit-email").value.trim().toLowerCase();
+      const newKey = document.getElementById("edit-key").value.trim().toUpperCase();
+      const newPass = document.getElementById("edit-pass").value;
+      const newPlan = document.getElementById("edit-plan").value;
+      const newLimit = document.getElementById("edit-device-limit").value;
+      const newExpires = document.getElementById("edit-expires").value.trim() || "Lifetime";
+      const newStatus = document.getElementById("edit-status").value;
+      const clearHwids = document.getElementById("edit-clear-hwids").checked;
+
+      if (!newKey || !newEmail) { showToast("Activation Key and Email cannot be empty.", "error"); return; }
+
+      const existing = cachedLicenses[origKey] || {};
+      let passHash = existing.password_hash || "";
+      if (newPass && newPass.trim().length > 0) passHash = await sha256(newPass.trim());
+
+      let boundHwids = clearHwids ? [] : normalizeBoundHwids(existing);
+      let boundHwid = clearHwids ? "" : (boundHwids[0] || "");
+
+      const updatedRecord = {
+        ...existing,
+        name: newName,
+        full_name: newName,
+        email: newEmail,
+        password_hash: passHash,
+        password_sha256: passHash,
+        plan: newPlan,
+        device_limit: newLimit,
+        expires: newExpires,
+        expires_at: newExpires,
+        status: newStatus,
+        license_key: newKey,
+        bound_hwid: boundHwid,
+        bound_hwids: boundHwids,
+        updated_at: new Date().toISOString()
+      };
+
+      const requests = [];
+      if (origKey && origKey !== newKey) requests.push(cloudRequest(DB_URL, `licenses/${encodeURIComponent(origKey)}.json`, { method: "DELETE" }));
+      if (origEmail && origEmail !== newEmail) {
+        requests.push(cloudRequest(DB_URL, `users/${encodeURIComponent(emailToKey(origEmail))}.json`, { method: "DELETE" }));
+        requests.push(cloudRequest(DB_URL, `users/${encodeURIComponent(emailToUnderscoreKey(origEmail))}.json`, { method: "DELETE" }));
+      }
+      requests.push(
+        cloudRequest(DB_URL, `licenses/${encodeURIComponent(newKey)}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(updatedRecord) }),
+        cloudRequest(DB_URL, `users/${encodeURIComponent(emailToKey(newEmail))}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(updatedRecord) }),
+        cloudRequest(DB_URL, `users/${encodeURIComponent(emailToUnderscoreKey(newEmail))}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(updatedRecord) })
+      );
+      try {
+        const editRes = await Promise.all(requests);
+        await assertCloudResponses(editRes, "save user changes");
+      } catch (e) { return; }
+      await syncKeyToLocalDesktopApp(newKey, updatedRecord);
+
+      closeEditModal();
+      showToast(`Updated account for ${newName}.`, "success");
+      await fetchAllData();
+    }
+
+    async function toggleBlockStatus(key, newStatus) {
+      const lic = cachedLicenses[key] || {};
+      const requests = [
+        cloudRequest(DB_URL, `licenses/${encodeURIComponent(key)}/status.json`, { method: "PUT", body: JSON.stringify(newStatus) })
+      ];
+      if (lic.email) {
+        requests.push(
+          cloudRequest(DB_URL, `users/${encodeURIComponent(emailToKey(lic.email))}/status.json`, { method: "PUT", body: JSON.stringify(newStatus) }),
+          cloudRequest(DB_URL, `users/${encodeURIComponent(emailToUnderscoreKey(lic.email))}/status.json`, { method: "PUT", body: JSON.stringify(newStatus) })
+        );
+      }
+      try {
+        const blkRes = await Promise.all(requests);
+        await assertCloudResponses(blkRes, "update block status");
+      } catch (e) { return; }
+      showToast(`License ${key} is now ${newStatus.toUpperCase()}.`, "info");
+      await fetchAllData();
+    }
+
+    async function resetHwid(key) {
+      const lic = cachedLicenses[key] || {};
+      const requests = [
+        cloudRequest(DB_URL, `licenses/${encodeURIComponent(key)}/bound_hwid.json`, { method: "PUT", body: JSON.stringify("") }),
+        cloudRequest(DB_URL, `licenses/${encodeURIComponent(key)}/bound_hwids.json`, { method: "PUT", body: JSON.stringify([]) })
+      ];
+      if (lic.email) {
+        for (const uKey of [encodeURIComponent(emailToKey(lic.email)), encodeURIComponent(emailToUnderscoreKey(lic.email))]) {
+          requests.push(
+            cloudRequest(DB_URL, `users/${uKey}/bound_hwid.json`, { method: "PUT", body: JSON.stringify("") }),
+            cloudRequest(DB_URL, `users/${uKey}/bound_hwids.json`, { method: "PUT", body: JSON.stringify([]) })
+          );
+        }
+      }
+      try {
+        const rstRes = await Promise.all(requests);
+        await assertCloudResponses(rstRes, "reset bound PCs");
+      } catch (e) { return; }
+      showToast(`Cleared bound PCs for ${key}.`, "success");
+      await fetchAllData();
+    }
+
+    function deleteUserAndKey(key, email) {
+      pendingDeleteTarget = { key, email };
+      const desc = document.getElementById("delete-modal-desc");
+      if (desc) desc.innerHTML = `Permanently delete license <strong class="mono text-slate-800">${key}</strong> (${email || "no email"})?`;
+      document.getElementById("delete-modal").classList.remove("hidden");
+    }
+
+    function closeDeleteModal() { document.getElementById("delete-modal").classList.add("hidden"); }
+
+    async function confirmDeleteUserAndKey() {
+      const { key, email } = pendingDeleteTarget;
+      closeDeleteModal();
+      if (!key) return;
+      const requests = [cloudRequest(DB_URL, `licenses/${encodeURIComponent(key)}.json`, { method: "DELETE" })];
+      if (email) {
+        requests.push(
+          cloudRequest(DB_URL, `users/${encodeURIComponent(emailToKey(email))}.json`, { method: "DELETE" }),
+          cloudRequest(DB_URL, `users/${encodeURIComponent(emailToUnderscoreKey(email))}.json`, { method: "DELETE" })
+        );
+      }
+      try {
+        const delRes = await Promise.all(requests);
+        await assertCloudResponses(delRes, "delete user & license");
+      } catch (e) { return; }
+      showToast(`Deleted license ${key}.`, "info");
+      await fetchAllData();
+    }
+
+    async function saveAppLinksConfig() {
+      const purchaseUrl = (document.getElementById("cfg-purchase-url")?.value || "").trim();
+      const helpUrl = (document.getElementById("cfg-help-url")?.value || "").trim();
+      const downloadUrl = (document.getElementById("cfg-download-url")?.value || "").trim();
+      const latestVer = (document.getElementById("cfg-latest-version")?.value || "2.5.0").trim();
+      const updateMode = document.getElementById("cfg-update-mode")?.value || "off";
+      const updateTitle = (document.getElementById("cfg-update-title")?.value || "New Software Update Available!").trim();
+      const updateMsg = (document.getElementById("cfg-update-msg")?.value || "").trim();
+      const paymentNumbers = (document.getElementById("cfg-payment-numbers")?.value || "").trim();
+      const currSym = (document.getElementById("cfg-currency-symbol")?.value || "৳").trim();
+      const pMonthly = (document.getElementById("cfg-price-monthly")?.value || "299").replace(/[^0-9.]/g, "").trim() || "299";
+      const p6Month = (document.getElementById("cfg-price-6month")?.value || "999").trim();
+      const ex6Month = (document.getElementById("cfg-extra-6month")?.value || "300").trim();
+      const pYearly = (document.getElementById("cfg-price-yearly")?.value || "1499").trim();
+      const exYearly = (document.getElementById("cfg-extra-yearly")?.value || "450").trim();
+      const pLifetime = (document.getElementById("cfg-price-lifetime")?.value || "2999").trim();
+      const exLifetime = (document.getElementById("cfg-extra-lifetime")?.value || "750").trim();
+      const tgToken = (document.getElementById("cfg-tg-token")?.value || "").trim();
+      const tgChatId = (document.getElementById("cfg-tg-chatid")?.value || "").trim();
+
+      cachedAppConfig = {
+        ...cachedAppConfig,
+        purchase_plan_url: purchaseUrl,
+        pricing_url: purchaseUrl,
+        help_support_url: helpUrl,
+        download_setup_url: downloadUrl,
+        latest_version: latestVer,
+        update_alert_enabled: updateMode !== "off",
+        update_force: updateMode === "force",
+        update_title: updateTitle,
+        update_message: updateMsg,
+        payment_numbers: paymentNumbers,
+        currency_symbol: currSym,
+        price_monthly: pMonthly,
+        price_6month: p6Month,
+        extra_6month: ex6Month,
+        price_yearly: pYearly,
+        extra_yearly: exYearly,
+        price_lifetime: pLifetime,
+        extra_lifetime: exLifetime,
+        telegram_bot_token: tgToken,
+        telegram_chat_id: tgChatId,
+        updated_at: new Date().toISOString()
+      };
+      try {
+        const cfgPutRes = await cloudRequest(DB_URL, 'app_config.json', {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(cachedAppConfig)
+        });
+        await assertCloudResponses(cfgPutRes, "save app settings");
+      } catch (e) { return; }
+      await syncConfigToLocalDesktopApp(cachedAppConfig);
+      showToast("Saved & Synced Links, Update Broadcast, Store Prices & Telegram Bot!", "success");
+    }
+
+    async function testTelegramBotConnection() {
+      const token = (document.getElementById("cfg-tg-token")?.value || "").trim();
+      const chatId = (document.getElementById("cfg-tg-chatid")?.value || "").trim();
+      if (!token || !chatId) {
+        showToast("Please enter both Telegram Bot Token and Admin Chat ID first.", "error");
+        return;
+      }
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: chatId,
+            text: "✅ Mac Changer Pro Admin Panel is now connected to your Telegram Bot! All customer Live Chat messages will arrive here in real time."
+          })
+        });
+        const data = await res.json();
+        if (data && data.ok) {
+          showToast("Test message sent to your Telegram Bot!", "success");
+        } else {
+          showToast(`Telegram Error: ${(data && data.description) || "Check token & chat ID"}`, "error");
+        }
+      } catch (e) {
+        showToast("Could not reach Telegram API.", "error");
+      }
+    }
+
+    // Live Chat Console Functions
+    function renderAdminChatThreads() {
+      const listEl = document.getElementById("admin-chat-threads-list");
+      const badgeEl = document.getElementById("sidebar-chat-count");
+      if (!listEl) return;
+
+      const entries = Object.entries(cachedChats || {}).sort((a, b) => {
+        return ((b[1] && b[1].updated_at) || "").localeCompare((a[1] && a[1].updated_at) || "");
+      });
+
+      let unreadTotal = 0;
+      entries.forEach(([_, ch]) => { if (ch && ch.unread_admin) unreadTotal += Number(ch.unread_admin) || 0; });
+      if (badgeEl) badgeEl.textContent = unreadTotal;
+
+      if (entries.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-10">No customer chat threads yet.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = entries.map(([tId, ch]) => {
+        const isSelected = tId === activeChatThreadId;
+        const unread = Number(ch.unread_admin || 0);
+        return `
+          <button type="button" onclick="selectAdminChatThread('${tId}')"
+            class="w-full text-left p-2.5 rounded-md border transition flex items-start justify-between gap-2 ${isSelected ? "bg-indigo-50 border-indigo-300" : "bg-white hover:bg-slate-50 border-slate-200"}">
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-slate-900 truncate">${ch.user_name || "Customer"}</p>
+              <p class="text-[10px] text-slate-500 mono truncate">${ch.user_email || tId}</p>
+              <p class="text-[11px] text-slate-600 truncate mt-1">${ch.last_message || ""}</p>
+            </div>
+            ${unread > 0 ? `<span class="px-1.5 py-0.5 rounded-full bg-blue-600 text-white text-[10px] font-bold shrink-0">${unread}</span>` : ""}
+          </button>
+        `;
+      }).join("");
+
+      if (activeChatThreadId && cachedChats[activeChatThreadId]) {
+        renderActiveChatMessages();
+      }
+    }
+
+    async function selectAdminChatThread(tId) {
+      activeChatThreadId = tId;
+      const ch = cachedChats[tId];
+      if (ch && ch.unread_admin) {
+        ch.unread_admin = 0;
+        await cloudRequest(DB_URL, `chats/${encodeURIComponent(tId)}/unread_admin.json`, { method: "PUT", body: JSON.stringify(0) });
+      }
+      renderAdminChatThreads();
+      renderActiveChatMessages();
+    }
+
+    function renderActiveChatMessages() {
+      const box = document.getElementById("admin-chat-messages-box");
+      const titleEl = document.getElementById("active-chat-user-title");
+      const subEl = document.getElementById("active-chat-user-sub");
+      const delBtn = document.getElementById("btn-delete-chat");
+      if (!box) return;
+
+      const ch = cachedChats[activeChatThreadId];
+      if (!ch) {
+        titleEl.textContent = "Select a Customer Conversation";
+        subEl.textContent = "Click any user on the left to view messages and reply in real time";
+        delBtn.classList.add("hidden");
+        box.innerHTML = `<p class="text-xs text-slate-400 text-center py-16">Select a conversation on the left to start chatting.</p>`;
+        return;
+      }
+
+      titleEl.textContent = `${ch.user_name || "Customer"} (${ch.user_email || "Guest"})`;
+      subEl.textContent = `Thread ID: ${activeChatThreadId} • Messages sync in real time`;
+      delBtn.classList.remove("hidden");
+
+      const msgsObj = ch.messages || {};
+      const msgs = Array.isArray(msgsObj) ? msgsObj : Object.values(msgsObj);
+      if (msgs.length === 0) {
+        box.innerHTML = `<p class="text-xs text-slate-400 text-center py-12">No messages in this conversation.</p>`;
+        return;
+      }
+
+      box.innerHTML = msgs.map(m => {
+        const isAdmin = m.sender === "admin";
+        return `
+          <div class="flex flex-col ${isAdmin ? "items-end" : "items-start"}">
+            <div class="max-w-[78%] rounded-lg px-3 py-2 text-xs ${isAdmin ? "bg-indigo-600 text-white" : "bg-white border border-slate-200 text-slate-800"}">
+              <p class="font-bold text-[10px] ${isAdmin ? "text-indigo-200" : "text-indigo-600"} mb-0.5">${isAdmin ? "Admin Support" : (ch.user_name || "Customer")}</p>
+              <p class="leading-relaxed break-words">${m.text || ""}</p>
+            </div>
+            <span class="text-[9px] text-slate-400 mt-0.5 px-1">${m.time || ""}</span>
+          </div>
+        `;
+      }).join("");
+      box.scrollTop = box.scrollHeight;
+    }
+
+    async function sendAdminChatReply() {
+      if (!activeChatThreadId || !cachedChats[activeChatThreadId]) {
+        showToast("Please select a customer conversation on the left first.", "error");
+        return;
+      }
+      const inp = document.getElementById("admin-chat-reply-input");
+      const txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = "";
+
+      const ch = cachedChats[activeChatThreadId];
+      const msgsObj = ch.messages || {};
+      const msgs = Array.isArray(msgsObj) ? msgsObj : Object.values(msgsObj);
+      const nowTime = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      msgs.push({
+        sender: "admin",
+        text: txt,
+        time: nowTime,
+        ts: Date.now()
+      });
+
+      const updatedThread = {
+        ...ch,
+        messages: msgs,
+        last_message: `Admin: ${txt}`,
+        unread_user: (Number(ch.unread_user || 0) + 1),
+        unread_admin: 0,
+        updated_at: new Date().toISOString()
+      };
+      cachedChats[activeChatThreadId] = updatedThread;
+      renderActiveChatMessages();
+      renderAdminChatThreads();
+
+      await cloudRequest(DB_URL, `chats/${encodeURIComponent(activeChatThreadId)}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(updatedThread)
+      });
+    }
+
+    async function deleteActiveChatThread() {
+      if (!activeChatThreadId) return;
+      await cloudRequest(DB_URL, `chats/${encodeURIComponent(activeChatThreadId)}.json`, { method: "DELETE" });
+      delete cachedChats[activeChatThreadId];
+      activeChatThreadId = "";
+      renderAdminChatThreads();
+      renderActiveChatMessages();
+      showToast("Deleted chat conversation.", "info");
+    }
+
+    function renderOrdersTable() {
+      const tbody = document.getElementById("orders-tbody");
+      const badge = document.getElementById("sidebar-order-count");
+      if (!tbody) return;
+      const entries = Object.entries(cachedOrders || {}).sort((a, b) => {
+        return ((b[1] && b[1].created_at) || "").localeCompare((a[1] && a[1].created_at) || "");
+      });
+      const pendingCount = entries.filter(([_, o]) => (o.status || "pending") === "pending").length;
+      if (badge) badge.textContent = pendingCount;
+
+      if (entries.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="py-8 text-center text-slate-400 text-xs">No customer orders submitted from the User Portal yet.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = entries.map(([ordId, ord]) => {
+        const st = ord.status || "pending";
+        const stBadge = st === "approved"
+          ? `<span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-[10px] font-bold">Approved</span>`
+          : `<span class="px-2 py-0.5 rounded bg-amber-50 text-amber-700 border border-amber-200 text-[10px] font-bold">Pending</span>`;
+
+        return `
+          <tr class="hover:bg-indigo-50/30 transition">
+            <td class="py-2.5 px-3">
+              <p class="font-bold text-slate-900 text-xs">${ord.name || "Customer"}</p>
+              <p class="text-[11px] text-slate-500">${ord.email || "—"}</p>
+            </td>
+            <td class="py-2.5 px-2.5">
+              <p class="font-bold text-indigo-700 text-xs">${ord.plan || "1-Year Pro License"}</p>
+              <p class="text-[10px] text-sky-700 font-bold mono">${ord.device_limit || "1"} PC(s) Allowed</p>
+            </td>
+            <td class="py-2.5 px-2.5 font-extrabold text-slate-900 mono">${ord.price || "—"}</td>
+            <td class="py-2.5 px-2.5">
+              <p class="font-semibold text-slate-800 text-xs">${ord.payment_method || "bKash/Nagad"}</p>
+              <p class="text-[11px] text-slate-500 mono">${ord.sender_number || "—"}</p>
+            </td>
+            <td class="py-2.5 px-2.5">
+              <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 text-[11px] mono font-bold text-slate-800">${ord.trx_id || "—"}</span>
+            </td>
+            <td class="py-2.5 px-2.5">
+              ${ord.issued_key ? `<span class="mono text-[11px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">${ord.issued_key}</span>` : `<span class="text-[11px] text-slate-400 italic">Not issued</span>`}
+            </td>
+            <td class="py-2.5 px-2.5">${stBadge}</td>
+            <td class="py-2.5 px-3 text-right">
+              <div class="inline-flex items-center gap-1">
+                ${st !== "approved" ? `<button type="button" onclick="approveCustomerOrder('${ordId}')" class="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold transition">Approve &amp; Issue Key</button>` : ""}
+                <button type="button" onclick="deleteCustomerOrder('${ordId}')" class="px-2 py-1 rounded bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-semibold transition">Delete</button>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function approveCustomerOrder(ordId) {
+      const ord = cachedOrders[ordId];
+      if (!ord) return;
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const seg = () => Array.from({length: 4}, () => chars[Math.floor(Math.random() * chars.length)]).join("");
+      const newKey = ord.issued_key || `MCP-PRO-${seg()}-${seg()}`;
+      const todayStr = new Date().toISOString().split("T")[0];
+
+      let expiresStr = "2027-12-31";
+      const pl = (ord.plan || "").toLowerCase();
+      const d = new Date();
+      if (pl.includes("lifetime")) expiresStr = "Lifetime";
+      else if (pl.includes("7-day") || pl.includes("trial")) { d.setDate(d.getDate() + 7); expiresStr = d.toISOString().split("T")[0]; }
+      else if (pl.includes("month") && !pl.includes("6")) { d.setDate(d.getDate() + 30); expiresStr = d.toISOString().split("T")[0]; }
+      else if (pl.includes("6-month")) { d.setDate(d.getDate() + 182); expiresStr = d.toISOString().split("T")[0]; }
+      else { d.setDate(d.getDate() + 365); expiresStr = d.toISOString().split("T")[0]; }
+
+      // Keep the user's existing password hash if they registered on the User Portal
+      let existingUser = null;
+      if (ord.email) {
+        existingUser = cachedUsers[emailToKey(ord.email)] || cachedUsers[emailToUnderscoreKey(ord.email)] || null;
+      }
+      const passHash = ord.password_hash || (existingUser && existingUser.password_hash) || (await sha256("12345678"));
+
+      const licRecord = {
+        name: ord.name || (existingUser && existingUser.name) || "Customer",
+        full_name: ord.name || (existingUser && existingUser.name) || "Customer",
+        email: (ord.email || "").toLowerCase(),
+        password_hash: passHash,
+        password_sha256: passHash,
+        plan: ord.plan || "1-Year Pro License",
+        start_date: todayStr,
+        expires: expiresStr,
+        expires_at: expiresStr,
+        status: "active",
+        device_limit: String(ord.device_limit || "1"),
+        bound_hwid: "",
+        bound_hwids: [],
+        license_key: newKey,
+        created_at: new Date().toISOString()
+      };
+
+      const updatedOrder = {
+        ...ord,
+        status: "approved",
+        issued_key: newKey,
+        start_date: todayStr,
+        expires: expiresStr,
+        approved_at: new Date().toISOString()
+      };
+
+      const reqs = [
+        cloudRequest(DB_URL, `licenses/${encodeURIComponent(newKey)}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(licRecord) }),
+        cloudRequest(DB_URL, `orders/${encodeURIComponent(ordId)}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(updatedOrder) })
+      ];
+      if (ord.email) {
+        reqs.push(
+          cloudRequest(DB_URL, `users/${encodeURIComponent(emailToKey(ord.email))}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(licRecord) }),
+          cloudRequest(DB_URL, `users/${encodeURIComponent(emailToUnderscoreKey(ord.email))}.json`, { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(licRecord) })
+        );
+      }
+      try {
+        const appRes = await Promise.all(reqs);
+        await assertCloudResponses(appRes, "approve order");
+      } catch (e) { return; }
+      showToast(`Order Approved! Unlocked Desktop App Login & Issued Key: ${newKey}`, "success");
+      await fetchAllData();
+    }
+
+    async function deleteCustomerOrder(ordId) {
+      await cloudRequest(DB_URL, `orders/${encodeURIComponent(ordId)}.json`, { method: "DELETE" });
+      delete cachedOrders[ordId];
+      renderOrdersTable();
+      showToast("Order record deleted.", "info");
+    }
+
+    async function updateAdminPassword() {
+      const user = document.getElementById("sec-admin-user").value.trim() || "admin";
+      const pass = document.getElementById("sec-admin-pass").value;
+      if (!pass) { showToast("Please enter a new admin password.", "error"); return; }
+      const passHash = await sha256(pass);
+      try {
+        const pwRes = await cloudRequest(DB_URL, `admins/${encodeURIComponent(adminKey(user))}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ password_hash: passHash, username: user, role: "superadmin", updated_at: new Date().toISOString() })
+        });
+        await assertCloudResponses(pwRes, "update admin password");
+      } catch (e) { return; }
+      try {
+        const raw = safeGetStorage("mcp_admin_persistent_auth", "");
+        if (raw) {
+          const sess = JSON.parse(raw);
+          if (sess && adminKey(sess.username) === adminKey(user)) {
+            sess.passHash = passHash;
+            sess.savedAt = new Date().toISOString();
+            safeSetStorage("mcp_admin_persistent_auth", JSON.stringify(sess));
+          }
+        }
+      } catch (e) {}
+      document.getElementById("sec-admin-pass").value = "";
+      showToast(`Password updated for '${user}'! All other PCs will be logged out automatically within 4 seconds.`, "success");
+    }
+
+    function exportLicensesJSON() {
+      const payload = {
+        exported_at: new Date().toISOString(),
+        app_config: cachedAppConfig,
+        licenses: cachedLicenses,
+        users: cachedUsers,
+        orders: cachedOrders
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "mac_changer_pro_cloud_backup.json";
+      a.click();
+      showToast("Downloaded JSON backup snapshot.", "success");
+    }
+  </script>
+</body>
+</html>
